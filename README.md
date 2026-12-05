@@ -1,91 +1,49 @@
 # @dephub/read 📖
 
-> A utility for reading files in Node.js with simple API and CLI.
+> Lightweight async file-reading utility built on native `node:fs/promises`.
 
 [![NPM version](https://img.shields.io/npm/v/@dephub/read.svg?style=flat)](https://npmjs.org/package/@dephub/read)
 [![ESM-only](https://img.shields.io/badge/ESM-only-brightgreen?style=flat)](https://nodejs.org/)
 
----
-
 ## Features ✨
 
-- 📄 **Simple File Reading** - Read file content with one function call
-- 🎯 **TypeScript Ready** - Full type safety with zero configuration
-- 🔧 **CLI Interface** - Read files directly from terminal
-- 🌐 **Encoding Support** - Multiple file encodings supported
-- ⚡ **Lightweight** - Minimal dependencies, focused functionality
+- 📖 Reads file contents asynchronously as a string
+- 🔤 Supports configurable character encodings (defaults to `'utf-8'`)
+- 📦 Zero runtime dependencies — wraps native `node:fs/promises`
+- ⚡ Built for modern ESM-only Node.js environments
+- 🔷 Full TypeScript support with named and default exports
 
 ---
 
 ## Installation 📦
 
-```bash
-npm install @dephub/read
-# or
-pnpm add @dephub/read
-# or
-yarn add @dephub/read
-```
+- npm: `npm install @dephub/read`
+- pnpm: `pnpm add @dephub/read`
+- yarn: `yarn add @dephub/read`
+- bun: `bun add @dephub/read`
 
 ---
 
 ## Usage 🎯
 
-### Programmatic API
+### API 🧩
 
-```typescript
+```ts
 import { readFile } from '@dephub/read';
 
-// Read text file
+// Read file with default 'utf-8' encoding
 const content = await readFile('config.json');
-const config = JSON.parse(content);
+const data = JSON.parse(content);
 
-// Read with specific encoding
-const binaryData = await readFile('image.png', 'base64');
+// Read file with explicit encoding
+const rawText = await readFile('notes.txt', 'utf8');
 ```
 
-### CLI Usage
+### Available exports
 
-```bash
-# Quick one-time usage (no installation):
-npx @dephub/read config.json
-
-# For frequent usage, install globally:
-npm install -g @dephub/read
-read config.json
-
-# Or use with package managers:
-pnpm dlx @dephub/read config.json
-yarn dlx @dephub/read config.json
-```
-
----
-
-## API Reference 📚
-
-### `readFile(filePath, encoding?)`
-
-Reads a file and returns its content.
-
-**Parameters:**
-
-- `filePath` (string) - Path to the file to read
-- `encoding` (BufferEncoding) - File encoding (default: 'utf-8')
-
-**Returns:** `Promise<string>`
-
-**Example:**
-
-```typescript
-import { readFile } from '@dephub/read';
-
-// Read JSON configuration
-const jsonContent = await readFile('app.config.json');
-const config = JSON.parse(jsonContent);
-
-// Read binary data
-const base64Image = await readFile('logo.png', 'base64');
-```
+| Category | Functions              |
+| -------- | ---------------------- |
+| **Core** | `readFile` (`default`) |
 
 ---
 
